@@ -1,0 +1,51 @@
+{
+  // Merge this snippet into ~/.openclaw/openclaw.json.
+  // Do not overwrite your existing unrelated fields.
+  "hooks": {
+    // Required so bot mention forwarding can continue an existing agent session.
+    "allowedSessionKeyPrefixes": ["agent:"]
+  },
+  "plugins": {
+    "allow": ["feishu"],
+    "load": {
+      // This path must point to the customized plugin clone from this repository.
+      "paths": ["~/.openclaw/extensions/feishu"]
+    },
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "connectionMode": "websocket",
+      "botMentionWebhook": {
+        // Enable bot-to-bot mention forwarding.
+        "enabled": true,
+        // Polling verifies that the source message really reached Feishu before forwarding.
+        "pollingIntervalMs": 5000,
+        "timeoutMs": 30000,
+        "botMapping": {
+          // The object key is the alias the AI will write in text, for example @m-2.
+          "m-1": {
+            "agentId": "m-1",
+            "openId": "ou_xxx_replace_me",
+            "name": "M-1号"
+          },
+          "m-2": {
+            "agentId": "m-2",
+            "openId": "ou_yyy_replace_me",
+            "name": "M-2号"
+          },
+          "m-3": {
+            "agentId": "m-3",
+            "openId": "ou_zzz_replace_me",
+            "name": "M-3号"
+          }
+        }
+      }
+    }
+  }
+}
